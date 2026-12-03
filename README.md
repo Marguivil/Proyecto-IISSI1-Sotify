@@ -489,7 +489,23 @@ Descripción textual: La cliente **Ana** tiene el correo ana.hermoso.martin@mail
 
 ## 7. Modelo relacional en 3FN
 
-- Relaciones obtenidas al aplicar la transformación del modelo conceptual.
+Modelo relacional en 3FN de la base de datos Sotify:
+
+```Javascript
+Usuario(!id, nombre, #correo, contraseña, fechaRegistro) 
+Administrador(!id, #@usuarioId) 
+Cliente(!id, #@usuarioId, modoAleatorioActivo) 
+Artista(!id, #@clienteId, #nombreArtistico, biografia, pais) 
+ListaReproduccion(!id, @clienteId, nombre, fechaCreacion, tipoPrivacidad) 
+Album(!id, titulo, fechaLanzamiento, portada, tipoAlbum) 
+Cancion(!id, @albumId, titulo, fechaLanzamiento, duracion, letra, habilitada)
+Genero(!id, #nombre, descripcion) 
+HistorialReproduccion(!id, @clienteId, @cancionId, fechaHora, segundosEscuchados) 
+Sigue(!id, #(@clienteId, @artistaId)) 
+Incluye(!id, #(@listaReproduccionId, @cancionId)) 
+Publica(!id, #(@artistaId, @albumId)) 
+ClasificaEn(!id, #(@cancionId, @generoId))
+```
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
