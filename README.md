@@ -350,7 +350,7 @@ Para validar el modelo se definen los siguientes escenarios de instanciación co
 
 **Objetos involucrados:**
 
-- `u1:Usuario` (nombreUsuario="Ana")
+- `u1:Usuario` (nombreUsuario="ana")
 - `l1:ListaReproduccion` (nombre="Para correr", numCanciones=2)
 - `c2:Cancion` (titulo="Bad Romance")
 - `c1:Cancion` (titulo="Poker Face")
@@ -383,8 +383,8 @@ Para validar el modelo se definen los siguientes escenarios de instanciación co
 
 **Objetos involucrados:**
 
-- `u1:Usuario` (nombreUsuario="Ana")
-- `u2:Usuario` (nombreUsuario="Oscar")
+- `u1:Usuario` (nombreUsuario="ana")
+- `u2:Usuario` (nombreUsuario="beto")
 - `l1:ListaReproduccion` (nombre="Para correr", numCanciones=2) propiedad de `u1`
 - `c3:Cancion` (titulo="Just Dance", habilitada=true)
 - Intento de enlace `l1` – `c3` por `u2` -> **BLOQUEADO**
@@ -397,12 +397,12 @@ Para validar el modelo se definen los siguientes escenarios de instanciación co
 
 Objetivo: Comprobar que no pueden coexistir dos cuentas con el mismo correo electrónico.
 
-Descripción textual: La cliente **Ana** tiene el correo ana.hermoso.martin@mail.com. A Ana se le olvida que tenía una cuenta en Sotify e intenta registrarse de nuevo en el sistema con el mismo correo y contraseña pero distinto nombre (**American Vibes**). El sistema rechaza el registro y no crea la segunda cuenta.
+Descripción textual: La cliente **ana** tiene el correo ana@mail.com. A ana se le olvida que tenía una cuenta en Sotify e intenta registrarse de nuevo en el sistema con el mismo correo y contraseña pero distinto nombre (**ana2**). El sistema rechaza el registro y no crea la segunda cuenta.
 
 **Objetos involucrados:**
 
-- `u1:Usuario` (nombreUsuario=Ana", correo="ana.hermoso.martin@mail.com")
-- `u3:Usuario` (nombreUsuario="American Vibes", correo="ana.hermoso.martin@mail.com") -> **NO SE CREA**
+- `u1:Usuario` (nombreUsuario=ana", correo="ana@mail.com")
+- `u3:Usuario` (nombreUsuario="ana2", correo="ana@mail.com") -> **NO SE CREA**
 
 ![Diagrama de objetos EP-04](img/ep04.png)
 
@@ -412,13 +412,13 @@ Descripción textual: La cliente **Ana** tiene el correo ana.hermoso.martin@mail
 
 **Objetivo:** Comprobar que quitar una canción de una lista elimina solo el enlace, sin afectar al catálogo ni a otras listas.
 
-**Descripción textual:** La usuaria **Ana** tiene la lista «Para correr» con «Bad Romance» y «Poker Face», y otra lista «Favoritas de Ana» que también contiene «Poker Face». Elimina «Poker Face» de «Para correr». La canción deja de aparecer en esa lista, pero sigue existiendo en el catálogo y en «Favoritas de Ana».
+**Descripción textual:** La usuaria **ana** tiene la lista «Para correr» con «Bad Romance» y «Poker Face», y otra lista «Favoritas de ana» que también contiene «Poker Face». Elimina «Poker Face» de «Para correr». La canción deja de aparecer en esa lista, pero sigue existiendo en el catálogo y en «Favoritas de zna».
 
 **Objetos involucrados:**
 
-- `u1:Usuario` (nombreUsuario="Ana")
+- `u1:Usuario` (nombreUsuario="ana")
 - `l1:ListaReproduccion` (nombre="Para correr", numCanciones=1)
-- `l5:ListaReproduccion` (nombre="Favoritas de Ana")
+- `l5:ListaReproduccion` (nombre="Favoritas de ana")
 - `c1:Cancion` ("Poker Face") y `c2:Cancion` ("Bad Romance")
 - Enlace `l1` – `c2` -> **ELIMINADO**; `c2` sigue enlazada con `l5`
 
@@ -430,11 +430,11 @@ Descripción textual: La cliente **Ana** tiene el correo ana.hermoso.martin@mail
 
 **Objetivo:** Verificar que solo se reproducen las canciones registradas y habilitadas en el catálogo.
 
-**Descripción textual:** La usuaria **Ana** selecciona la canción «Paparazzi», que está marcada como no habilitada. El sistema no inicia la reproducción e informa a la usuaria de que la canción no está disponible.
+**Descripción textual:** La usuaria **ana** selecciona la canción «Paparazzi», que está marcada como no habilitada. El sistema no inicia la reproducción e informa a la usuaria de que la canción no está disponible.
 
 **Objetos involucrados:**
 
-- `u1:Usuario` (nombreUsuario="Ana")
+- `u1:Usuario` (nombreUsuario="ana")
 - `c4:Cancion` (titulo="Paparazzi", habilitada=false)
 - Intento de reproducción de `c4` -> **BLOQUEADO**
 
