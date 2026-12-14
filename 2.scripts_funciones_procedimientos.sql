@@ -1,4 +1,8 @@
 
+USE sotify;
+
+DELIMITER $$
+
 DROP FUNCTION IF EXISTS fn_nombre_valido$$
 CREATE FUNCTION fn_nombre_valido(p_nombre VARCHAR(255))
 RETURNS BOOLEAN
@@ -405,6 +409,7 @@ BEGIN
     END IF;
 
     -- R.N.07
+    IF (SELECT COUNT(*) FROM Cancion 
          WHERE albumId = p_albumId AND habilitada = TRUE) < 1 THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'El álbum está vacío: no se puede añadir a la lista';
