@@ -509,7 +509,17 @@ ClasificaEn(!id, #(@cancionId, @generoId))
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
-- si se identificaron jerarquías en el MC.
+En las dos jerarquías hemos creado una tabla para cada clase. Las tablas hijas se unen con la tabla padre mediante una clave ajena única.
+ 
+**`Usuario`, `Administrador` y `Cliente`** (completa y disjunta)
+ 
+La tabla `Usuario` guarda los datos comunes (`nombre`, `correo`, `contraseña` y `fechaRegistro`). `Administrador` y `Cliente` se relacionan con ella mediante `usuarioId`. Así no repetimos datos y cada tipo de `Usuario` tiene sus propios atributos y relaciones. Por ejemplo, solo el `Cliente` tiene `modoAleatorioActivo`, `ListaReproduccion` e `HistorialReproduccion`.
+ 
+Un `Usuario` no puede ser `Administrador` y `Cliente` a la vez, lo que controlamos con dos triggers. Además, los procedimientos de registro crean cada `Usuario` con uno de los dos tipos.
+ 
+**`Cliente` y `Artista`** (incompleta)
+ 
+No todos los `Cliente` son `Artista`, por lo que `Artista` es una tabla aparte que se relaciona con `Cliente` mediante `clienteId`. Allí guardamos el `nombreArtistico`, la `biografia` y el `pais`. De esta forma, un `Artista` sigue pudiendo hacer todo lo que hace un `Cliente`, y los `Cliente` que no son `Artista` no tienen campos vacíos.
 
 
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
