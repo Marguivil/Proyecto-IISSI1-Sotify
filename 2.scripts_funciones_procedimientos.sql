@@ -1,6 +1,3 @@
-USE sotify;
-
-DELIMITER $$
 
 DROP FUNCTION IF EXISTS fn_nombre_valido$$
 CREATE FUNCTION fn_nombre_valido(p_nombre VARCHAR(255))
