@@ -156,10 +156,9 @@ INSERT INTO HistorialReproduccion (clienteId, cancionId, fechaHora, segundosEscu
     (5, 5, '2026-12-13 09:00:00', 200),
     (6, 24, '2026-12-13 19:45:00', 388);
 
--- =========================================================
--- CASOS INVÁLIDOS (comentados). Descomentar uno a uno para
+-- Casos inválidos. Descomentar uno a uno para
 -- comprobar que la base de datos los rechaza
--- =========================================================
+-- -------------------------------------------
 -- R.N.01: correo repetido
 -- INSERT INTO Usuario (nombre, correo, contrasena) VALUES ('ana2', 'ana@mail.com', 'AnaPass123');
 -- R.N.02: nombre de lista vacío
